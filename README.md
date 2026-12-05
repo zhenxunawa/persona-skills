@@ -1,30 +1,42 @@
 # persona-skills
 
-把 QQ 聊天记录蒸馏成可调用的语气技能。每个文件夹是一个人，里面是该人的 `SKILL.md` 与说明。
+把 QQ 聊天记录蒸馏成可调用的语气技能。每个文件夹是一个人，里面有两版技能：
 
-| 人 | 技能 | 全量条数 | 一句话 |
-|---|---|---:|---|
-| [zhenxunawa](zhenxunawa/) | `zhenxunawa` | 53,895 | 群主，短句接话 + 666 + 「何意味」+ 外号文化 |
-| [nhd](nhd/) | `nhd` | 46,094 | 在美国念书，26% 以 @ 开头，抽卡账算得清 |
-| [xhg0322](xhg0322/) | `xhg` | 21,131 | 辽宁高中生，讲题列条件写算式 |
-| [sigewinne](sigewinne/) | `sigewinne-group` `sigewinne-priv` | 17,948 / 711 | 群里甩载体，私聊一句一条 qwq |
-| [liangmi](liangmi/) | `liangmi` | 12,015 | 中英夹杂，白天讲道理，晚上话变少 |
-| [nkawa](nkawa/) | `nkawa` | 11,882 | 应答词党，聊硬件才变长 |
-| [miku](miku/) | `miku` | 4,714 | 666 刷到六位数，转头讲自己的 mschat |
-| [glow](glow/) | `glow` | 2,609 | 六个字以内的反应 + 😰😭 |
-| [mosm](mosm/) | `mosm` | 1,745 | 「1」当收到，最短回复主义 |
-| [wind](wind/) | `wind` | 489 | 「开心亖了」「半斤悠哉」，爱跟机器人猜单词 |
+| 版本 | 目录 | 做法 | 用途 |
+|---|---|---|---|
+| `-gpt` | `<人>/<技能>-gpt/` | 早期六轮人工调参（结构分 + 成对盲判） | 对比基准，保留不删 |
+| `-kimi` | `<人>/<技能>-kimi/` | 从零重建：重写清洗规则、全部数字现算、Kimi 逐条复核 | 推荐使用 |
 
-每个技能都按同一套结构写：数据来源 → 长度配额 → 带次数的口头禅 → 载体习惯 → 场景分层 → 知识边界 → 降级规则 → 自检清单。第三人称盲判（成对二选一）合计 47.2%，接近随机，也就是分不出真人与生成。
+两版同源同语料，但结论不同——`-kimi` 修正了旧版若干硬错误（长度、@ 率、句号规则、emoji），细节见 [v2/notes/corrections.md](../v2/notes/corrections.md)（本地仓库）。
+
+## 语料规模（kimi 版重新清洗后的正文条数）
+
+| 人 | 技能 | 正文条数 | 均长 | ≤6 字 | @ 率 |
+|---|---|---:|---:|---:|---:|
+| ZhenXun_awa | `zhenxunawa-kimi` | 44,399 | 7.9 | 54% | 11.5% |
+| Nahida | `nhd-kimi` | 37,247 | 10.6 | 43% | 24.7% |
+| xhg0322 | `xhg-kimi` | 17,419 | 8.5 | 48% | 18.9% |
+| Sigewinne(群) | `sigewinne-group-kimi` | 13,704 | 8.3 | 50% | 9.8% |
+| liangmiQwQ | `liangmi-kimi` | 10,275 | 11.1 | 38% | 9.9% |
+| NK_awa | `nkawa-kimi` | 9,647 | 8.5 | 51% | 12.1% |
+| MikuSakura | `miku-kimi` | 3,182 | 10.9 | 48% | 3.6% |
+| GoldenGlowCake | `glow-kimi` | 1,684 | 6.2 | 70% | 16.8% |
+| My_sm | `mosm-kimi` | 1,249 | 5.6 | 70% | 15.6% |
+| Wind | `wind-kimi` | 414 | 6.6 | 59% | 11.5% |
+| Sigewinne(私聊) | `sigewinne-priv-kimi` | 1,077 | 6.7 | 58% | 0% |
+
+每份技能按同一结构：怎么说话 → 口头禅（带实测次数）→ 长度与场景 → 知识边界 → 原话证据 → 自检。所有百分比都能从语料复算，末尾的原话可以直接 grep 回原文核对。
 
 ## 安装
 
 ```bash
-./install.sh          # 全部装进 $DSH_HOME/skills
-./install.sh xhg      # 只装一个
+./install.sh --kimi    # 装 kimi 版（推荐）
+./install.sh --gpt     # 装 gpt 版
+./install.sh --all     # 两版都装，名字带后缀不会冲突
+./install.sh xhg       # 只装某一个人（两版都装）
 ```
 
-装完在对话里用 `/zhenxunawa`、`/liangmi`、`/sigewinne-priv`、`/sigewinne-group`、`/nhd`、`/xhg`、`/nkawa`、`/miku`、`/glow`、`/mosm`、`/wind` 调用。
+装完用 `/zhenxunawa-kimi`、`/nhd-gpt` 这种带后缀的名字调用。
 
 ## 同步
 

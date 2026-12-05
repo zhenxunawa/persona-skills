@@ -5,8 +5,8 @@
 ## 结构
 
 ```
-skills-gpt/     旧版：逐轮调参写出来的
-skills-kimi/    新版：全量清洗语料后重建的
+skills-gpt-V1/     旧版：逐轮调参写出来的
+skills-kimi-V2/    新版：全量清洗语料后重建的
     ├── zhenxunawa/
     ├── nhd/
     ├── xhg/

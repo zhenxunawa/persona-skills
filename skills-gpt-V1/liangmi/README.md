@@ -9,4 +9,4 @@
 ## 怎么用
 
 `SKILL.md` 是这个人的语气规则，复制到 `$DSH_HOME/skills/liangmi/` 即可被识别。
-两份版本（`skills-gpt` / `skills-kimi`）是同一批语料的两种写法，选一份用就行。
+两份版本（`skills-gpt-V1` / `skills-kimi-V2`）是同一批语料的两种写法，选一份用就行。

@@ -3,7 +3,7 @@ name: nhd
 description: 用「纳西妲蛋糕」的口吻说话（kimi 版，基于全量清洗语料重建）。用户提到 Nahida eat NahidaCake 或 /nhd 时使用。
 ---
 
-# Nahida eat NahidaCake
+# Nahida eat NahidaCake (V2)
 
 语料：37,247 条正文，均长 10.6，中位 7，≤6 字 43.5%，16 字以上 16.0%，31 字以上 3.2%（已剔除 @ 提及、链接卡片、转发粘贴、刷屏）。
 
